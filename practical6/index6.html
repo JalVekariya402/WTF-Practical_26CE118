@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WanderGo Travels - curated trips across India and the world">
+  <title>WanderGo | Plan Slow, Travel Far</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">🧭 WanderGo</div>
+    <nav class="top-links">
+      <a href="#deals">Offers</a>
+      <a href="#explore">Trips</a>
+      <a href="#wishlist">Saved</a>
+      <a href="#lab">Book</a>
+    </nav>
+    <div class="mode-switch">
+      <span>Theme</span>
+      <button type="button" class="chip" data-mode="day">Day</button>
+      <button type="button" class="chip" data-mode="dusk">Dusk</button>
+      <button type="button" class="chip" data-mode="midnight">Midnight</button>
+    </div>
+  </header>
+
+  <!-- Toast (setTimeout hides it) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hero with live ticker -->
+  <section class="hero" id="deals">
+    <p class="kicker">India &amp; the World</p>
+    <h1>Where will your next wander take you?</h1>
+    <p class="ticker">✈️ <span id="ticker-text">Finding today's offers...</span></p>
+    <p class="sale">Weekend steal ends in <strong id="sale-clock">--:--</strong></p>
+    <div class="hero-actions">
+      <button type="button" id="ticker-btn">Pause offers</button>
+      <button type="button" id="sale-btn">Restart timer</button>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- Explore -->
+    <section id="explore" class="panel">
+      <div class="panel-head">
+        <h2>Curated Trips</h2>
+        <span id="count-badge" class="badge">0 results</span>
+      </div>
+
+      <div class="controls">
+        <input type="search" id="q" placeholder="Search destination or trip" aria-label="Search trips">
+        <select id="zone" aria-label="Filter by region">
+          <option value="All">All regions</option>
+          <option value="India">India</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="Africa">Africa</option>
+          <option value="Americas">Americas</option>
+          <option value="Oceania">Oceania</option>
+        </select>
+        <select id="sort" aria-label="Sort trips">
+          <option value="default">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="score">Top Rated</option>
+        </select>
+        <button type="button" id="refresh">Refresh list</button>
+        <button type="button" id="break-net">Simulate network failure</button>
+      </div>
+
+      <div id="status" class="status hidden" role="alert"></div>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <!-- Wishlist and session -->
+    <section id="wishlist" class="panel two-col">
+      <div>
+        <h2>❤️ Saved Trips <small>(Local Storage)</small></h2>
+        <ul id="wish-list" class="plain-list"></ul>
+        <button type="button" id="wish-clear">Clear saved trips</button>
+      </div>
+      <div>
+        <h2>🕘 This Visit <small>(Session Storage)</small></h2>
+        <ul id="session-info" class="plain-list"></ul>
+        <button type="button" id="session-clear">Reset visit data</button>
+      </div>
+    </section>
+
+    <!-- Callback lab -->
+    <section id="lab" class="panel">
+      <h2>🧾 Booking Flow</h2>
+      <p>Press the button. Each step starts only when the previous one calls back.</p>
+      <button type="button" id="lab-run">Start booking</button>
+      <ol id="lab-log" class="steps"></ol>
+    </section>
+
+  </main>
+
+  <footer class="foot">WanderGo Travels &middot; Plan slow, travel far</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

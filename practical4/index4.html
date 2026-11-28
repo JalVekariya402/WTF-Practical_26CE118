@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Morrow Online Store - Practical 4: DOM manipulation and event handling">
+  <title>Morrow Online Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top promo bar -->
+  <div class="promo-bar">Free delivery on orders above ₹499 · Easy 7-day returns · Secure checkout</div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 id="site-title" class="brand">🛒 Morrow</h1>
+
+      <!-- Mobile menu toggle (hidden on desktop) -->
+      <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false">☰ Menu</button>
+
+      <nav id="main-menu" class="hidden">
+        <ul>
+          <li><a href="#products-section">Products</a></li>
+          <li><a href="#cart-section">Cart</a></li>
+          <li><a href="#add-section">Sell</a></li>
+          <li><a href="#contact-section">Feedback</a></li>
+        </ul>
+      </nav>
+
+      <button id="theme-toggle" class="theme-btn" type="button">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <!-- Feedback message area (updated by JavaScript) -->
+  <div id="message" class="message" role="status" aria-live="polite"></div>
+
+  <main>
+
+    <!-- ================= HERO BANNER ================= -->
+    <div class="hero">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Season Sale is Live</p>
+        <h2>Shop the latest in tech, fashion & books</h2>
+        <p>Up to 40% off on selected items. New arrivals every week.</p>
+        <a class="hero-cta" href="#products-section">Shop Now</a>
+      </div>
+      <div class="hero-badge" aria-hidden="true">🎧⌚📘</div>
+    </div>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section id="products-section" class="card">
+      <div class="section-head">
+        <h2>Our Products</h2>
+        <p class="section-sub">Double-click a product name to edit it. Click an image to preview it.</p>
+      </div>
+
+      <!-- Search & category toolbar -->
+      <form id="filter-form" class="toolbar" onsubmit="return false;">
+        <div class="field">
+          <label for="search-input">Search</label>
+          <input type="text" id="search-input" placeholder="Search products (Esc to clear)">
+        </div>
+
+        <div class="field">
+          <label for="category-select">Category</label>
+          <select id="category-select">
+            <option value="all">All</option>
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="books">Books</option>
+          </select>
+        </div>
+      </form>
+
+      <p id="result-count" class="result-count">Showing 4 products</p>
+
+      <ul id="product-list" class="product-grid">
+
+        <li class="product-item" data-name="Headphones" data-price="1999" data-category="electronics">
+          <div class="product-media">
+            
+            <img class="product-img" alt="Headphones"
+                 src="images/headphone.jpg">
+          </div>
+          <span class="badge">Bestseller</span>
+          <h3 class="product-name">Headphones</h3>
+          <div class="rating"><span class="stars">★★★★☆</span> <span class="rating-count">(1,284)</span></div>
+          <div class="price-row"><span class="price">₹1999</span> <span class="mrp">₹2,499</span> <span class="off">20% off</span></div>
+          <button type="button" class="add-btn">Add to Cart</button>
+        </li>
+
+        <li class="product-item" data-name="T-Shirt" data-price="599" data-category="fashion">
+          <div class="product-media">
+            
+            <img class="product-img" alt="T-Shirt"
+                 src="https://img.magnific.com/free-psd/white-t-shirt-grey-surface_23-2152007621.jpg?semt=ais_hybrid&w=740&q=80">
+          </div>
+          <span class="badge">New</span>
+          <h3 class="product-name">T-Shirt</h3>
+          <div class="rating"><span class="stars">★★★★☆</span> <span class="rating-count">(542)</span></div>
+          <div class="price-row"><span class="price">₹599</span> <span class="mrp">₹899</span> <span class="off">33% off</span></div>
+          <button type="button" class="add-btn">Add to Cart</button>
+        </li>
+
+        <li class="product-item" data-name="JavaScript Book" data-price="749" data-category="books">
+          <div class="product-media">
+            
+            <img class="product-img" alt="JavaScript Book"
+                 src="https://purepng.com/public/uploads/large/purepng.com-booksbookillustratedwrittenprintedliteratureclipart-1421526451707uyace.png">
+          </div>
+          <h3 class="product-name">JavaScript Book</h3>
+          <div class="rating"><span class="stars">★★★★★</span> <span class="rating-count">(318)</span></div>
+          <div class="price-row"><span class="price">₹749</span> <span class="mrp">₹999</span> <span class="off">25% off</span></div>
+          <button type="button" class="add-btn">Add to Cart</button>
+        </li>
+
+        <li class="product-item" data-name="Smart Watch" data-price="3499" data-category="electronics">
+          <div class="product-media">
+            
+            <img class="product-img" alt="Smart Watch"
+                 src="images/watch.jpg">
+          </div>
+          <span class="badge">Top Rated</span>
+          <h3 class="product-name">Smart Watch</h3>
+          <div class="rating"><span class="stars">★★★★☆</span> <span class="rating-count">(967)</span></div>
+          <div class="price-row"><span class="price">₹3499</span> <span class="mrp">₹4,999</span> <span class="off">30% off</span></div>
+          <button type="button" class="add-btn">Add to Cart</button>
+        </li>
+
+      </ul>
+
+      <!-- Image preview area -->
+      <div id="preview-box" class="hidden">
+        <h3>Image Preview</h3>
+        <img id="preview-img" alt="Preview" src="">
+        <p id="preview-caption"></p>
+        <button type="button" id="close-preview">Close Preview</button>
+      </div>
+    </section>
+
+    <!-- ================= CART ================= -->
+    <section id="cart-section" class="card">
+      <div class="section-head">
+        <h2>Shopping Cart</h2>
+      </div>
+      <ul id="cart-list"></ul>
+      <p id="empty-cart-note" class="empty-note">Your cart is empty. Add something you love!</p>
+      <div class="cart-summary">
+        <p>Items: <strong id="cart-count">0</strong></p>
+        <p class="cart-total">Total: ₹<span id="cart-total">0</span></p>
+      </div>
+      <button type="button" id="clear-cart" class="danger-btn">Clear Cart</button>
+    </section>
+
+    <!-- ================= ADD NEW PRODUCT ================= -->
+    <section id="add-section" class="card">
+      <div class="section-head">
+        <h2>Add a New Product</h2>
+      </div>
+      <form id="add-form" class="form-grid">
+        <div class="field">
+          <label for="new-name">Name</label>
+          <input type="text" id="new-name" placeholder="Product name">
+        </div>
+
+        <div class="field">
+          <label for="new-price">Price (₹)</label>
+          <input type="number" id="new-price" min="1" placeholder="Price">
+        </div>
+
+        <div class="field">
+          <label for="new-category">Category</label>
+          <select id="new-category">
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="books">Books</option>
+          </select>
+        </div>
+
+        <button type="submit" class="primary-btn">Add Product</button>
+      </form>
+    </section>
+
+    <!-- ================= FEEDBACK / LIVE UPDATE ================= -->
+    <section id="contact-section" class="card">
+      <div class="section-head">
+        <h2>Customer Feedback</h2>
+      </div>
+      <form id="feedback-form" onsubmit="return false;">
+        <label for="feedback-text">Your feedback</label>
+        <textarea id="feedback-text" rows="4" maxlength="150" placeholder="Tell us what you think..."></textarea>
+        <p class="feedback-meta">Characters: <span id="char-count">0</span> / 150</p>
+        <p>Live preview: <em id="live-preview">(nothing typed yet)</em></p>
+        <p>Last key pressed: <strong id="key-display">-</strong></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">🛒 Morrow</p>
+      <p>&copy; 2026 Morrow Online Store · ITUS102 Practical 4</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
